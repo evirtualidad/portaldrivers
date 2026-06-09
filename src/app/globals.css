@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #0f1117;
+  --foreground: #f8fafc;
+  --card: #171923;
+  --card-foreground: #f8fafc;
+  --popover: #171923;
+  --popover-foreground: #f8fafc;
+  --primary: #e5484d;
+  --primary-foreground: #ffffff;
+  --secondary: #20232e;
+  --secondary-foreground: #f8fafc;
+  --muted: #20232e;
+  --muted-foreground: #94a3b8;
+  --accent: #252936;
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --border: #252936;
+  --input: #252936;
+  --ring: #e5484d;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+  color: var(--foreground);
+}
+
+.candidate-theme {
+  --background: #f7f8fb;
+  --foreground: #17171c;
+  --card: #ffffff;
+  --card-foreground: #17171c;
+  --popover: #ffffff;
+  --popover-foreground: #17171c;
+  --primary: #f04452;
+  --primary-foreground: #ffffff;
+  --secondary: #eef0f5;
+  --secondary-foreground: #27272f;
+  --muted: #eef0f5;
+  --muted-foreground: #71717d;
+  --accent: #f0edff;
+  --accent-foreground: #5b43c7;
+  --border: #e4e5eb;
+  --input: #dddfe6;
+  --ring: #f04452;
+  --success: #14966f;
+  --warning: #d97706;
+  color-scheme: light;
+  background:
+    radial-gradient(circle at 8% 0%, rgb(240 68 82 / 0.09), transparent 28rem),
+    radial-gradient(circle at 92% 8%, rgb(91 67 199 / 0.09), transparent 25rem),
+    var(--background);
+}
+
+.candidate-theme.candidate-dark,
+.candidate-dark {
+  --background: #0b0b0d;
+  --foreground: #fafafa;
+  --card: #17171a;
+  --card-foreground: #fafafa;
+  --popover: #1c1c20;
+  --popover-foreground: #fafafa;
+  --primary: #ff5b67;
+  --primary-foreground: #ffffff;
+  --secondary: #242429;
+  --secondary-foreground: #f4f4f5;
+  --muted: #242429;
+  --muted-foreground: #a1a1aa;
+  --accent: #292431;
+  --accent-foreground: #d8ceff;
+  --border: #303036;
+  --input: #393940;
+  --ring: #ff5b67;
+  --success: #35c99a;
+  --warning: #f5a524;
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at 8% 0%, rgb(255 91 103 / 0.1), transparent 28rem),
+    radial-gradient(circle at 92% 8%, rgb(131 104 255 / 0.09), transparent 25rem),
+    var(--background);
+}
+
+.candidate-surface {
+  box-shadow:
+    0 1px 2px rgb(16 24 40 / 0.04),
+    0 14px 38px rgb(16 24 40 / 0.05);
+}
+
+.candidate-dark .candidate-surface {
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.22);
+}
+
+.portal-theme {
+  --background: #f7f8fb;
+  --foreground: #17171c;
+  --card: #ffffff;
+  --card-foreground: #17171c;
+  --popover: #ffffff;
+  --popover-foreground: #17171c;
+  --primary: #f04452;
+  --primary-foreground: #ffffff;
+  --secondary: #eef0f5;
+  --secondary-foreground: #27272f;
+  --muted: #eef0f5;
+  --muted-foreground: #71717d;
+  --accent: #f0edff;
+  --accent-foreground: #5b43c7;
+  --border: #e4e5eb;
+  --input: #dddfe6;
+  --ring: #f04452;
+  --success: #14966f;
+  --warning: #d97706;
+  color-scheme: light;
+  background:
+    radial-gradient(circle at 12% 0%, rgb(240 68 82 / 0.07), transparent 30rem),
+    radial-gradient(circle at 92% 7%, rgb(91 67 199 / 0.07), transparent 28rem),
+    var(--background);
+}
+
+.portal-theme.portal-dark,
+.portal-dark {
+  --background: #0b0b0d;
+  --foreground: #fafafa;
+  --card: #17171a;
+  --card-foreground: #fafafa;
+  --popover: #1c1c20;
+  --popover-foreground: #fafafa;
+  --primary: #ff5b67;
+  --primary-foreground: #ffffff;
+  --secondary: #242429;
+  --secondary-foreground: #f4f4f5;
+  --muted: #242429;
+  --muted-foreground: #a1a1aa;
+  --accent: #292431;
+  --accent-foreground: #d8ceff;
+  --border: #303036;
+  --input: #393940;
+  --ring: #ff5b67;
+  --success: #35c99a;
+  --warning: #f5a524;
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at 12% 0%, rgb(255 91 103 / 0.08), transparent 30rem),
+    radial-gradient(circle at 92% 7%, rgb(131 104 255 / 0.07), transparent 28rem),
+    var(--background);
+}
+
+.candidate-light,
+.portal-light {
+  color-scheme: light;
+}
+
+.candidate-dark body,
+.portal-dark body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.portal-surface,
+.portal-theme [data-slot="card"] {
+  box-shadow:
+    0 1px 2px rgb(16 24 40 / 0.04),
+    0 14px 38px rgb(16 24 40 / 0.045);
+}
+
+.portal-dark .portal-surface,
+.portal-dark [data-slot="card"] {
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candidate-theme *,
+  .candidate-theme *::before,
+  .candidate-theme *::after,
+  .portal-theme *,
+  .portal-theme *::before,
+  .portal-theme *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
