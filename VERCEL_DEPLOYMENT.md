@@ -24,6 +24,10 @@ NEXT_PUBLIC_SUPABASE_URL
 NEXT_PUBLIC_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY
 NEXT_PUBLIC_SITE_URL
+GMAIL_USER
+GMAIL_APP_PASSWORD
+EMAIL_FROM_NAME
+CRON_SECRET
 ```
 
 En Preview, `NEXT_PUBLIC_SITE_URL` debe ser la URL estable que usarás para
@@ -46,8 +50,10 @@ https://TU-PROJECT-REF.supabase.co/auth/v1/callback
 
 ## Correos
 
-Despliega la Edge Function y configura Resend siguiendo
-`supabase/NOTIFICATIONS_SETUP.md`. Usa el dominio de Vercel como `APP_URL`.
+Configura una cuenta Gmail dedicada siguiendo
+`supabase/NOTIFICATIONS_SETUP.md`. El envío se realiza desde Next.js y Vercel
+ejecuta un reintento diario para mensajes pendientes. No necesitas desplegar
+una Supabase Edge Function.
 
 ## Verificación posterior
 

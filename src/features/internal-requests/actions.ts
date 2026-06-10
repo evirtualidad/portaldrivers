@@ -8,6 +8,7 @@ import {
   createInternalRequestSchema,
   resolveInternalRequestSchema,
 } from "@/features/internal-requests/validation";
+import { processCandidateEmailQueueSafely } from "@/lib/email/process-candidate-email-queue";
 import { requireAdmin, requireRole } from "@/lib/permissions";
 import { createClient } from "@/supabase/server";
 
@@ -134,6 +135,7 @@ export async function resolveInternalRequestAction(
 
   if (error) return requestDatabaseError(error.message);
 
+  await processCandidateEmailQueueSafely();
   revalidatePath(adminRequestsPath);
   revalidatePath("/admin/dashboard");
   revalidatePath("/supervisor/requests");

@@ -50,3 +50,42 @@ export function getSiteUrl() {
 
   return url.replace(/\/+$/, "");
 }
+
+export function getGmailEnv() {
+  const user = process.env.GMAIL_USER?.trim().toLowerCase();
+  const appPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+  const fromName =
+    process.env.EMAIL_FROM_NAME?.replace(/[\r\n]+/g, " ").trim() ||
+    "Driver CRM";
+  const replyTo = process.env.EMAIL_REPLY_TO?.trim();
+
+  if (!user || !appPassword) return null;
+
+  if (!user.endsWith("@gmail.com")) {
+    console.error("GMAIL_USER debe ser una dirección @gmail.com.");
+    return null;
+  }
+
+  if (appPassword.length !== 16) {
+    console.error(
+      "GMAIL_APP_PASSWORD debe ser una contraseña de aplicación de 16 caracteres.",
+    );
+    return null;
+  }
+
+  return {
+    appPassword,
+    from: { name: fromName, address: user },
+    replyTo,
+    user,
+  };
+}
+
+export function hasGmailEnv() {
+  return Boolean(getGmailEnv());
+}
+
+export function getCronSecret() {
+  const secret = process.env.CRON_SECRET?.trim();
+  return secret && secret.length >= 32 ? secret : null;
+}

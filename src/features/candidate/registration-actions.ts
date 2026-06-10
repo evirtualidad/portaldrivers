@@ -10,6 +10,7 @@ import {
   candidateValidationError,
 } from "@/features/candidate/server-utils";
 import { candidateRegistrationSchema } from "@/features/candidate/validation";
+import { processCandidateEmailQueueSafely } from "@/lib/email/process-candidate-email-queue";
 import { createAdminClient } from "@/supabase/admin";
 import { createClient } from "@/supabase/server";
 
@@ -61,5 +62,6 @@ export async function registerCandidateAction(
     return candidateDatabaseError(error instanceof Error ? error.message : "");
   }
 
+  await processCandidateEmailQueueSafely();
   redirect("/candidate/documents?welcome=1");
 }
