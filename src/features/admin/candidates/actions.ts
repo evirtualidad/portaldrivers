@@ -8,6 +8,7 @@ import {
   candidateDecisionSchema,
   documentReviewSchema,
 } from "@/features/admin/candidates/validation";
+import { processCandidateEmailQueueSafely } from "@/lib/email/process-candidate-email-queue";
 import { requireAdmin } from "@/lib/permissions";
 import { createClient } from "@/supabase/server";
 
@@ -101,6 +102,7 @@ export async function reviewCandidateDocumentAction(
     }
   }
 
+  await processCandidateEmailQueueSafely();
   revalidatePath("/admin/candidates");
   revalidatePath(`/admin/candidates/${parsed.data.candidate_id}`);
   revalidatePath("/admin/dashboard");
@@ -138,6 +140,7 @@ export async function transitionCandidateStatusAction(
   });
   if (error) return reviewError(error.message);
 
+  await processCandidateEmailQueueSafely();
   revalidatePath("/admin/candidates");
   revalidatePath(`/admin/candidates/${parsed.data.candidate_id}`);
   revalidatePath("/admin/dashboard");

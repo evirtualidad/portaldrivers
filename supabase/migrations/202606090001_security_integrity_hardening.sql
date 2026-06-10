@@ -3,7 +3,8 @@ begin;
 do $$ begin
   alter table public.candidate_documents
     add constraint candidate_documents_allowed_type
-    check (document_type in ('profile_photo', 'dni', 'driver_license'));
+    check (document_type in ('profile_photo', 'dni', 'driver_license'))
+    not valid;
 exception when duplicate_object then null;
 end $$;
 

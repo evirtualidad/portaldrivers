@@ -10,6 +10,7 @@ import {
   getCandidateActionContext,
 } from "@/features/candidate/server-utils";
 import { documentUploadSchema } from "@/features/candidate/validation";
+import { processCandidateEmailQueueSafely } from "@/lib/email/process-candidate-email-queue";
 
 const allowedMimeTypes = new Set([
   "application/pdf",
@@ -127,6 +128,7 @@ export async function uploadCandidateDocumentAction(
       }
     }
 
+    await processCandidateEmailQueueSafely();
     revalidatePath("/candidate/dashboard");
     revalidatePath("/candidate/documents");
     revalidatePath("/admin/dashboard");

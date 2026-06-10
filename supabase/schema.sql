@@ -77,7 +77,8 @@ end $$;
 do $$ begin
   create type public.candidate_notification_type as enum (
     'status_changed',
-    'document_observation'
+    'document_observation',
+    'document_resubmitted'
   );
 exception when duplicate_object then null;
 end $$;

@@ -718,7 +718,10 @@ export type Database = {
       };
     };
     Enums: {
-      candidate_notification_type: "status_changed" | "document_observation";
+      candidate_notification_type:
+        | "status_changed"
+        | "document_observation"
+        | "document_resubmitted";
       candidate_status:
         | "nuevo"
         | "perfil_incompleto"

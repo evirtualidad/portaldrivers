@@ -10,6 +10,7 @@
    202606090001_security_integrity_hardening.sql
    202606090002_admin_atomic_management.sql
    202606090003_candidate_comments.sql
+   202606090004_candidate_email_updates.sql
    ```
 
 4. Confirma que el bucket privado `candidate-documents` existe.

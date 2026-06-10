@@ -9,6 +9,7 @@ import {
   getCandidateActionContext,
 } from "@/features/candidate/server-utils";
 import { candidateProfileSchema } from "@/features/candidate/validation";
+import { processCandidateEmailQueueSafely } from "@/lib/email/process-candidate-email-queue";
 
 export async function updateCandidateProfileAction(
   _previousState: CandidateActionState,
@@ -33,6 +34,7 @@ export async function updateCandidateProfileAction(
     );
     if (error) throw error;
 
+    await processCandidateEmailQueueSafely();
     revalidatePath("/candidate/dashboard");
     revalidatePath("/candidate/profile");
     revalidatePath("/admin/dashboard");
